@@ -17,6 +17,8 @@
      de verdade, para abrir direto numa aba, em vez de passar pelo diálogo de
      impressão do navegador. -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<!-- SheetJS (xlsx) — gera as planilhas Excel da aba Exportadores. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
 <script>
   tailwind.config = {
@@ -551,6 +553,67 @@
         </div>
       </section>
 
+      <!-- ABA: EXPORTAR ORDENS DE SERVIÇO -->
+      <section id="tab-exportar-os" class="hidden space-y-4">
+        <div class="card">
+          <h2 class="font-extrabold text-mcj-navy text-sm uppercase mb-3 flex items-center gap-2"><i class="fa-solid fa-file-export text-mcj-amber"></i> Exportar Ordens de Serviço</h2>
+          <p class="text-xs text-slate-500 mb-3">Gera uma planilha Excel (.xlsx) com as Ordens de Serviço que batem com os filtros abaixo (deixe em branco para exportar todas).</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label>Status</label>
+              <select id="expOsStatus">
+                <option value="">Todas</option>
+                <option value="aberta">Abertas</option>
+                <option value="em_execucao">Em execução</option>
+                <option value="concluida">Concluídas</option>
+                <option value="cancelada">Canceladas</option>
+              </select>
+            </div>
+            <div><label>Cliente</label><input type="text" id="expOsCliente" placeholder="Buscar por cliente..."></div>
+            <div><label>Data de abertura — de</label><input type="date" id="expOsDe"></div>
+            <div><label>Data de abertura — até</label><input type="date" id="expOsAte"></div>
+          </div>
+          <button type="button" class="btn-amber mt-3" onclick="exportarOSParaExcel()"><i class="fa-solid fa-file-excel"></i> Exportar para Excel</button>
+        </div>
+      </section>
+
+      <!-- ABA: EXPORTAR RELATÓRIOS -->
+      <section id="tab-exportar-relatorios" class="hidden space-y-4">
+        <div class="card">
+          <h2 class="font-extrabold text-mcj-navy text-sm uppercase mb-3 flex items-center gap-2"><i class="fa-solid fa-file-export text-mcj-amber"></i> Exportar Relatórios</h2>
+          <p class="text-xs text-slate-500 mb-3">Gera uma planilha Excel (.xlsx) com os relatórios finalizados pelos técnicos, no mesmo formato da aba Histórico de Manutenção.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label>Tipo de relatório</label><input type="text" id="expRelTipo" placeholder="Ex.: Preventiva, Corretiva..."></div>
+            <div><label>Técnico/Cliente</label><input type="text" id="expRelBusca" placeholder="Buscar por técnico ou cliente..."></div>
+            <div><label>Data — de</label><input type="date" id="expRelDe"></div>
+            <div><label>Data — até</label><input type="date" id="expRelAte"></div>
+          </div>
+          <button type="button" class="btn-amber mt-3" onclick="exportarRelatoriosParaExcel()"><i class="fa-solid fa-file-excel"></i> Exportar para Excel</button>
+        </div>
+      </section>
+
+      <!-- ABA: EXPORTAR ORÇAMENTOS -->
+      <section id="tab-exportar-orcamentos" class="hidden space-y-4">
+        <div class="card">
+          <h2 class="font-extrabold text-mcj-navy text-sm uppercase mb-3 flex items-center gap-2"><i class="fa-solid fa-file-export text-mcj-amber"></i> Exportar Orçamentos</h2>
+          <p class="text-xs text-slate-500 mb-3">Gera uma planilha Excel (.xlsx) com os orçamentos, com uma linha por item orçado.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label>Status</label>
+              <select id="expOrcStatus">
+                <option value="">Todos</option>
+                <option value="pendente">Pendentes</option>
+                <option value="aprovado">Aprovados</option>
+                <option value="reprovado">Reprovados</option>
+                <option value="cancelado">Cancelados</option>
+              </select>
+            </div>
+            <div><label>Cliente</label><input type="text" id="expOrcCliente" placeholder="Buscar por cliente..."></div>
+            <div><label>Data — de</label><input type="date" id="expOrcDe"></div>
+            <div><label>Data — até</label><input type="date" id="expOrcAte"></div>
+          </div>
+          <button type="button" class="btn-amber mt-3" onclick="exportarOrcamentosParaExcel()"><i class="fa-solid fa-file-excel"></i> Exportar para Excel</button>
+        </div>
+      </section>
+
       </div></main>
     </div>
   </div>
@@ -755,12 +818,19 @@
       ] },
     { key: 'cadastros-cat', label: 'Cadastros', icon: 'fa-users-gear', items: [
         { tab: 'ativos', label: 'Ativos' },
+      ] },
+    { key: 'estrutura-cat', label: 'Estrutura', icon: 'fa-sitemap', items: [
         { tab: 'colaboradores', label: 'Colaboradores' },
         { tab: 'clientes', label: 'Clientes' },
         { tab: 'fornecedores', label: 'Fornecedores' },
       ] },
     { key: 'orcamentos-cat', label: 'Orçamentos', icon: 'fa-file-invoice-dollar', items: [
         { tab: 'orcamentos-novo', label: 'Novo Orçamento' },
+      ] },
+    { key: 'exportadores-cat', label: 'Exportadores', icon: 'fa-file-export', items: [
+        { tab: 'exportar-os', label: 'Exportar Ordens de Serviço' },
+        { tab: 'exportar-relatorios', label: 'Exportar Relatórios' },
+        { tab: 'exportar-orcamentos', label: 'Exportar Orçamentos' },
       ] },
   ];
 
@@ -1946,6 +2016,133 @@
     const h = Math.floor(totalMinutos / 60);
     const m = Math.round(totalMinutos % 60);
     return `${h}h ${String(m).padStart(2, '0')}m`;
+  }
+
+  // ---------- EXPORTADORES (planilhas Excel) ----------
+  const STATUS_OS_NOMES_EXPORT = { aberta: 'Aberta', em_execucao: 'Em execução', concluida: 'Concluída', cancelada: 'Cancelada' };
+
+  // Mesma lógica de filtro de período usada nos filtros de OS/Painel, só que
+  // isolada aqui para ser reaproveitada pelos 3 exportadores.
+  function estaDentroDoPeriodo(dataIso, de, ate) {
+    if (!de && !ate) return true;
+    if (!dataIso) return false;
+    const d = dataIso.slice(0, 10);
+    if (de && d < de) return false;
+    if (ate && d > ate) return false;
+    return true;
+  }
+
+  // Monta o arquivo .xlsx a partir de uma lista de objetos simples (cada
+  // objeto vira uma linha, as chaves viram o cabeçalho das colunas) e já
+  // dispara o download — XLSX.writeFile cuida do nome do arquivo direito,
+  // sem o problema de blob: URL que tivemos com o PDF do orçamento.
+  function baixarComoExcel(linhas, nomeAba, nomeArquivoBase) {
+    if (!linhas.length) { toast('Nenhum registro encontrado com esses filtros.'); return; }
+    const hoje = new Date();
+    const dataArquivo = [hoje.getDate(), hoje.getMonth() + 1, hoje.getFullYear()]
+      .map(n => String(n).padStart(2, '0')).join('-');
+    const ws = XLSX.utils.json_to_sheet(linhas);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, nomeAba);
+    XLSX.writeFile(wb, `${dataArquivo}_${nomeArquivoBase}.xlsx`);
+    toast(`Planilha gerada com ${linhas.length} registro(s).`);
+  }
+
+  function exportarOSParaExcel() {
+    const fStatus = document.getElementById('expOsStatus').value;
+    const fCliente = document.getElementById('expOsCliente').value.trim().toLowerCase();
+    const fDe = document.getElementById('expOsDe').value;
+    const fAte = document.getElementById('expOsAte').value;
+
+    const linhas = osCache.filter(os => {
+      if (fStatus && os.status !== fStatus) return false;
+      if (fCliente && !(os.cliente || '').toLowerCase().includes(fCliente)) return false;
+      if (!estaDentroDoPeriodo(os.data_abertura, fDe, fAte)) return false;
+      return true;
+    }).map(os => {
+      const tecnico = colaboradoresCache.find(t => t.id === os.tecnico_id) || tecnicosCache.find(t => t.id === os.tecnico_id);
+      const ativo = ativosCache.find(a => a.id === os.ativo_id);
+      return {
+        'Status': STATUS_OS_NOMES_EXPORT[os.status] || os.status,
+        'Data de abertura': os.data_abertura ? new Date(os.data_abertura).toLocaleString('pt-BR') : '',
+        'Data de fechamento': os.data_fechamento ? new Date(os.data_fechamento).toLocaleString('pt-BR') : '',
+        'Cliente': os.cliente || '',
+        'Local': os.local || '',
+        'Ativo': ativo ? ativo.nome : '',
+        'Técnico': tecnico ? tecnico.nome : '',
+        'Descrição solicitada': os.descricao_solicitada || '',
+        'Descrição da execução': os.descricao_execucao || '',
+      };
+    });
+
+    baixarComoExcel(linhas, 'Ordens de Serviço', 'Ordens_de_Servico');
+  }
+
+  function exportarRelatoriosParaExcel() {
+    const fTipo = document.getElementById('expRelTipo').value.trim().toLowerCase();
+    const fBusca = document.getElementById('expRelBusca').value.trim().toLowerCase();
+    const fDe = document.getElementById('expRelDe').value;
+    const fAte = document.getElementById('expRelAte').value;
+
+    const linhas = relatoriosBase().filter(relatorioCompleto).filter(os => {
+      const carimbo = os.data_fechamento || os.data_abertura;
+      if (!estaDentroDoPeriodo(carimbo, fDe, fAte)) return false;
+      if (fTipo && !(os.relatorio_tipo || '').toLowerCase().includes(fTipo)) return false;
+      if (fBusca) {
+        const alvo = [nomeTecnicoOS(os), os.relatorio_requester, os.cliente].join(' ').toLowerCase();
+        if (!alvo.includes(fBusca)) return false;
+      }
+      return true;
+    }).map(os => {
+      const carimbo = os.data_fechamento || os.data_abertura;
+      return {
+        'Nº do relatório': os.relatorio_numero || '',
+        'Data': carimbo ? new Date(carimbo).toLocaleDateString('pt-BR') : '',
+        'Tipo': os.relatorio_tipo || '',
+        'Status': STATUS_OS_NOMES_EXPORT[os.status] || os.status,
+        'Técnico': nomeTecnicoOS(os) || '',
+        'Cliente/Solicitante': os.relatorio_requester || os.cliente || '',
+        'Local': os.relatorio_location || os.local || '',
+        'Equipamento': os.relatorio_equipment || '',
+        'Início': os.relatorio_start_time ? new Date(os.relatorio_start_time).toLocaleString('pt-BR') : '',
+        'Fim': os.relatorio_end_time ? new Date(os.relatorio_end_time).toLocaleString('pt-BR') : '',
+        'Duração': os.relatorio_duration || '',
+      };
+    });
+
+    baixarComoExcel(linhas, 'Relatórios', 'Relatorios');
+  }
+
+  function exportarOrcamentosParaExcel() {
+    const fStatus = document.getElementById('expOrcStatus').value;
+    const fCliente = document.getElementById('expOrcCliente').value.trim().toLowerCase();
+    const fDe = document.getElementById('expOrcDe').value;
+    const fAte = document.getElementById('expOrcAte').value;
+
+    const linhas = [];
+    orcamentosCache.filter(o => {
+      if (fStatus && o.status !== fStatus) return false;
+      if (fCliente && !(o.cliente || '').toLowerCase().includes(fCliente)) return false;
+      if (!estaDentroDoPeriodo(o.criado_em, fDe, fAte)) return false;
+      return true;
+    }).forEach(o => {
+      const itens = (o.itens || []).length ? o.itens : [{}];
+      itens.forEach(it => {
+        linhas.push({
+          'Data': o.criado_em ? new Date(o.criado_em).toLocaleDateString('pt-BR') : '',
+          'Cliente': o.cliente || '',
+          'Local': o.local || '',
+          'Status': ORC_NOMES_STATUS[o.status] || o.status,
+          'Item': it.descricao || '',
+          'Quantidade': it.quantidade || 0,
+          'Valor unitário': it.valor_unitario || 0,
+          'Subtotal do item': (it.quantidade || 0) * (it.valor_unitario || 0),
+          'Valor total do orçamento': o.valor_total || 0,
+        });
+      });
+    });
+
+    baixarComoExcel(linhas, 'Orçamentos', 'Orcamentos');
   }
 
   let osCache = []; // lista enxuta de todas as OS, para os filtros
