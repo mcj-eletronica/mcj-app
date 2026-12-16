@@ -196,9 +196,94 @@
         margin: 10mm;
       }
     }
+
+    /* ==================== TELA DE ABERTURA (SPLASH IN-APP) ====================
+       A splash "de verdade" do Android/PWA (a que aparece um instante antes
+       de qualquer HTML carregar) vem só da cor + ícone do manifest.json — o
+       Android não permite colocar uma imagem de fundo nela. Esta aqui é uma
+       segunda tela, dentro do próprio app, que aparece por cima de tudo (até
+       da tela de login) assim que o HTML carrega e some sozinha logo em
+       seguida — é nela que dá pra ter um fundo "mais atual" de verdade.
+       Pedido do gestor (16/12): fundo com trilhas de circuito "brilhando". */
+    #appSplash {
+      position: fixed; inset: 0; z-index: 200;
+      background: radial-gradient(ellipse at 50% 50%, #101733 0%, #080b16 75%);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      transition: opacity .5s ease;
+    }
+    #appSplash.splash-hide { opacity: 0; pointer-events: none; }
+    #appSplash .splash-bokeh {
+      position: absolute; border-radius: 9999px; filter: blur(18px);
+    }
+    #appSplash .splash-bokeh.is-blue { background: radial-gradient(circle, #4fb3ff 0%, rgba(79,179,255,0) 70%); }
+    #appSplash .splash-bokeh.is-amber { background: radial-gradient(circle, #F7B519 0%, rgba(247,181,25,0) 70%); }
+    #appSplash .splash-traces { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #appSplash .splash-glow-line {
+      filter: drop-shadow(0 0 6px rgba(79,179,255,.9)) drop-shadow(0 0 14px rgba(79,179,255,.5));
+    }
+    #appSplash .splash-glow-node {
+      filter: drop-shadow(0 0 6px rgba(120,200,255,1)) drop-shadow(0 0 16px rgba(120,200,255,.6));
+    }
+    #appSplash .splash-vignette {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 46%, rgba(8,11,22,0) 0%, rgba(8,11,22,.35) 38%, rgba(8,11,22,.9) 68%);
+    }
+    #appSplash .splash-logo {
+      position: relative; z-index: 5; display: flex; flex-direction: column; align-items: center; gap: .9rem;
+    }
+    #appSplash .splash-logo img {
+      width: 132px; height: 132px;
+      filter: drop-shadow(0 8px 24px rgba(0,0,0,.65));
+    }
+    #appSplash .splash-logo .splash-name {
+      color: #fff; font-weight: 800; font-size: .95rem; letter-spacing: .02em;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
+
+  <!-- ==================== TELA DE ABERTURA (SPLASH IN-APP) ==================== -->
+  <div id="appSplash">
+    <div class="splash-bokeh is-amber" style="width:70px;height:70px;left:7.7%;top:10.7%;opacity:.5;"></div>
+    <div class="splash-bokeh is-amber" style="width:40px;height:40px;left:76.9%;top:7.1%;opacity:.45;"></div>
+    <div class="splash-bokeh is-blue" style="width:90px;height:90px;left:66.7%;top:16.6%;opacity:.5;"></div>
+    <div class="splash-bokeh is-amber" style="width:35px;height:35px;left:10.3%;top:66.3%;opacity:.45;"></div>
+    <div class="splash-bokeh is-blue" style="width:60px;height:60px;left:84.6%;top:73.5%;opacity:.4;"></div>
+    <div class="splash-bokeh is-amber" style="width:50px;height:50px;left:76.9%;top:85.3%;opacity:.45;"></div>
+    <div class="splash-bokeh is-blue" style="width:45px;height:45px;left:5.1%;top:85.3%;opacity:.35;"></div>
+
+    <svg class="splash-traces" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <g class="splash-glow-line" fill="none" stroke="#5fc3ff" stroke-width="2" stroke-linecap="round">
+        <path d="M0 110 H60 L85 135 V230 L120 265 H165"/>
+        <path d="M0 170 H35 L55 190 V300"/>
+        <path d="M390 150 H300 L270 180 V280 L225 325 H175"/>
+        <path d="M390 80 H330 L305 105 V210"/>
+        <path d="M0 560 H70 L95 535 V440 L140 400 H175"/>
+        <path d="M390 600 H305 L280 575 V480 L225 435"/>
+        <path d="M0 650 H130"/>
+        <path d="M390 680 H250"/>
+        <path d="M195 325 V400"/>
+      </g>
+      <g class="splash-glow-node" fill="#bfe6ff">
+        <circle cx="120" cy="265" r="4"/>
+        <circle cx="55" cy="190" r="3.4"/>
+        <circle cx="225" cy="325" r="4"/>
+        <circle cx="305" cy="105" r="3.4"/>
+        <circle cx="140" cy="400" r="4"/>
+        <circle cx="225" cy="435" r="3.6"/>
+        <circle cx="85" cy="135" r="3" opacity=".8"/>
+        <circle cx="270" cy="180" r="3" opacity=".8"/>
+      </g>
+    </svg>
+
+    <div class="splash-vignette"></div>
+
+    <div class="splash-logo">
+      <img class="mcj-logo-target" src="" alt="MCJ">
+      <div class="splash-name">MCJ Mobile</div>
+    </div>
+  </div>
 
   <!-- ==================== TELA DE LOGIN (NOME + SENHA) ==================== -->
   <div id="loginOverlay" class="fixed inset-0 z-[100] bg-mcj-navy flex items-center justify-center p-5">
@@ -1827,10 +1912,21 @@
       document.getElementById('installGuideModal').classList.add('hidden');
     }
 
+    // Esconde a tela de abertura (splash in-app) um instante depois de tudo
+    // pronto, com um fade suave — tempo curto o bastante pra não incomodar
+    // quem abre o app várias vezes por dia, mas dá pra ver o visual novo.
+    function esconderSplash() {
+      const splash = document.getElementById('appSplash');
+      if (!splash) return;
+      splash.classList.add('splash-hide');
+      setTimeout(() => splash.remove(), 600);
+    }
+
     // Inicialização ao carregar a página
     window.addEventListener('DOMContentLoaded', () => {
       applyMCJLogos();
       renderPhotoCards();
+      setTimeout(esconderSplash, 1100);
       initSignaturePad('tech', 'techSignatureCanvas');
       initSignaturePad('client', 'clientSignatureCanvas');
 
