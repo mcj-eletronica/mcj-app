@@ -239,6 +239,19 @@
     #appSplash .splash-logo .splash-name {
       color: #fff; font-weight: 800; font-size: .95rem; letter-spacing: .02em;
     }
+
+    /* Esconde a barra de rolagem horizontal da pré-visualização do PDF (o
+       documento já é encolhido via scaleA4Preview() pra caber na largura da
+       tela — pedido do usuário, 16/12: a barra não tinha mais utilidade). O
+       scroll em si continua funcionando como reserva, só a "trilha" visual
+       some. */
+    #a4ScrollWrapper {
+      scrollbar-width: none; /* Firefox */
+      -ms-overflow-style: none; /* versões antigas do Edge */
+    }
+    #a4ScrollWrapper::-webkit-scrollbar {
+      display: none; /* Chrome/Safari/WebView Android */
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -398,7 +411,11 @@
   </header>
 
   <!-- ==================== CONTEÚDO PRINCIPAL (FORMULÁRIO DE CAMPO) ==================== -->
-  <main class="flex-1 max-w-3xl w-full mx-auto px-3 sm:px-6 py-6 space-y-5 no-print">
+  <!-- pb-28 (em vez do py-6 simétrico de antes): dá folga suficiente para o
+       último card do formulário nunca ficar coberto pela barra de ações
+       fixa no rodapé (Visualizar / Gerar PDF), que antes sobrepunha o fim
+       da tela em aparelhos mais baixos (pedido do usuário, 16/12). -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-3 sm:px-6 pt-6 pb-28 space-y-5 no-print">
 
     <!-- Deixa bem visível se este atendimento está vinculado a uma OS do
          Painel do Gestor (ao gerar o relatório, fecha a OS e desconta o
@@ -639,7 +656,7 @@
 
         <button type="button" onclick="iniciarGeracaoRelatorio()" class="flex flex-col items-center justify-center gap-1 py-3 hover:bg-slate-50 active:bg-slate-100 transition">
           <i class="fa-solid fa-file-pdf text-mcj-amberDark text-lg"></i>
-          <span class="text-[11px] font-semibold text-slate-700">Gerar PDF &amp; Compartilhar</span>
+          <span class="text-[11px] font-semibold text-slate-700">Gerar PDF</span>
         </button>
       </div>
     </div>
@@ -650,8 +667,13 @@
   <!-- Fundo e dimensões no mesmo padrão da tela principal (bg-mcj-light,
        max-w-3xl, mesmo espaçamento do <main>) em vez do antigo fundo escuro
        translúcido — pedido do usuário, 02/12, à noite. -->
+  <!-- pb-24 (em vez do py-6 simétrico de antes): dá espaço pro conteúdo
+       rolar completamente acima da barra de ações, que agora é "fixed" (ver
+       mais abaixo) — sem isso o fim do documento ficaria escondido atrás
+       dela. A barra em si deixou de ser filha deste container justamente
+       para nunca sobrar espaço vazio abaixo dela (pedido do usuário, 16/12). -->
   <div id="previewModal" class="hidden fixed inset-0 z-50 bg-mcj-light overflow-y-auto">
-    <div id="previewModalContainer" class="max-w-3xl w-full mx-auto px-3 sm:px-6 py-6 space-y-5">
+    <div id="previewModalContainer" class="max-w-3xl w-full mx-auto px-3 sm:px-6 pt-6 pb-24 space-y-5">
 
       <!-- PAINEL DE COMPARTILHAMENTO EXTERNO -->
       <div id="sharePanel" class="bg-white rounded-2xl p-5 border-2 border-mcj-amber shadow-xl no-print">
@@ -673,25 +695,22 @@
           </button>
         </div>
 
-        <p class="text-xs text-slate-600 mb-4">
-          Toque em <strong>"Compartilhar Arquivo PDF"</strong>: o próprio aparelho já mostra as opções de envio (WhatsApp, Teams, E-mail, Google Drive etc.).
-        </p>
-
-        <div id="shareButtonsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <button type="button" onclick="shareNativePDF()" class="bg-mcj-navy hover:bg-mcj-dark text-white font-bold text-xs p-3 rounded-xl flex items-center justify-center gap-2 border-b-4 border-mcj-amber transition shadow">
-            <i class="fa-solid fa-file-arrow-up text-mcj-amber text-base"></i>
-            <span>Compartilhar Arquivo PDF</span>
-          </button>
-
-          <button type="button" onclick="copyReportSummary()" class="bg-slate-200 hover:bg-slate-300 text-mcj-navy font-bold text-xs p-3 rounded-xl flex items-center justify-center gap-2 transition">
-            <i class="fa-solid fa-copy text-base"></i>
-            <span>Copiar Resumo</span>
-          </button>
-        </div>
+        <!-- Botões "Compartilhar Arquivo PDF" e "Copiar Resumo" removidos
+             daqui (16/12, pedido do usuário): ficavam redundantes com o
+             botão "Compartilhar" já em destaque (verde) na barra de ações
+             da pré-visualização do PDF, logo abaixo. Este painel passa a
+             mostrar só a confirmação de que o PDF ficou pronto (e, quando
+             aplicável, o status do salvamento automático no sistema
+             central — inclusive erros/retomada, que continuam aparecendo
+             normalmente se o envio falhar). -->
       </div>
 
-      <!-- CONTAINER COM SCROLL HORIZONTAL NO MOBILE PARA O DOCUMENTO A4 -->
-      <div class="overflow-x-auto pb-8">
+      <!-- CONTAINER COM SCROLL HORIZONTAL NO MOBILE PARA O DOCUMENTO A4 (o
+           scroll em si fica só como reserva — scaleA4Preview() já encolhe o
+           documento pra caber na largura da tela; a barra de rolagem visual
+           foi escondida a pedido do usuário, 16/12, por não ter utilidade
+           já que o relatório inteiro já aparece encolhido). -->
+      <div class="overflow-x-auto" id="a4ScrollWrapper">
         <!-- ==================== DOCUMENTO A4 OFICIAL (RENDERIZADO PARA PDF) ==================== -->
         <div id="a4ReportContent" class="a4-document p-7 sm:p-9">
 
@@ -847,34 +866,42 @@
         </div>
       </div>
 
-      <!-- BARRA DE AÇÕES NO RODAPÉ DO MODAL (estilo "barra de navegação" —
-           ícone em cima, texto embaixo, divisórias finas — a pedido do
-           usuário, com base no print de referência do app do banco dele,
-           02/12). "Compartilhar" aciona direto o compartilhamento nativo do
-           aparelho (sem abrir painel intermediário) e "Voltar" substitui a
-           antiga barra superior com o botão "Fechar" (pedido do usuário,
-           02/12, à tarde). -->
-      <div class="sticky bottom-2 z-50 bg-white rounded-2xl shadow-2xl border border-slate-200 no-print overflow-hidden">
-        <div class="grid grid-cols-4 divide-x divide-slate-200">
-          <button type="button" onclick="closePreviewModal()" class="flex flex-col items-center justify-center gap-1 py-3 hover:bg-slate-50 active:bg-slate-100 transition">
-            <i class="fa-solid fa-arrow-left text-rose-600 text-lg"></i>
-            <span class="text-[11px] font-semibold text-slate-700">Voltar</span>
-          </button>
+    </div>
 
-          <button type="button" onclick="downloadPDF()" class="flex flex-col items-center justify-center gap-1 py-3 hover:bg-slate-50 active:bg-slate-100 transition">
-            <i class="fa-solid fa-download text-mcj-amberDark text-lg"></i>
-            <span class="text-[11px] font-semibold text-slate-700">Baixar PDF</span>
-          </button>
+    <!-- BARRA DE AÇÕES NO RODAPÉ DO MODAL (estilo "barra de navegação" —
+         ícone em cima, texto embaixo, divisórias finas — a pedido do
+         usuário, com base no print de referência do app do banco dele,
+         02/12). "Compartilhar" aciona direto o compartilhamento nativo do
+         aparelho (sem abrir painel intermediário) e "Voltar" substitui a
+         antiga barra superior com o botão "Fechar" (pedido do usuário,
+         02/12, à tarde). Movida para fora do #previewModalContainer e para
+         "fixed" (em vez de "sticky" dentro do container com padding): assim
+         ela fica sempre colada no rodapé da tela, sem sobrar espaço vazio
+         abaixo dela (pedido do usuário, 16/12). -->
+    <div class="fixed bottom-0 inset-x-0 z-50 no-print">
+      <div class="max-w-3xl w-full mx-auto px-3 sm:px-6 pb-3">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+          <div class="grid grid-cols-4 divide-x divide-slate-200">
+            <button type="button" onclick="closePreviewModal()" class="flex flex-col items-center justify-center gap-1 py-3 hover:bg-slate-50 active:bg-slate-100 transition">
+              <i class="fa-solid fa-arrow-left text-rose-600 text-lg"></i>
+              <span class="text-[11px] font-semibold text-slate-700">Voltar</span>
+            </button>
 
-          <button type="button" onclick="shareNativePDF()" class="flex flex-col items-center justify-center gap-1 py-3 hover:bg-slate-50 active:bg-slate-100 transition">
-            <i class="fa-solid fa-share-nodes text-emerald-600 text-lg"></i>
-            <span class="text-[11px] font-semibold text-slate-700">Compartilhar</span>
-          </button>
+            <button type="button" onclick="downloadPDF()" class="flex flex-col items-center justify-center gap-1 py-3 hover:bg-slate-50 active:bg-slate-100 transition">
+              <i class="fa-solid fa-download text-mcj-amberDark text-lg"></i>
+              <span class="text-[11px] font-semibold text-slate-700">Baixar PDF</span>
+            </button>
 
-          <button type="button" onclick="window.print()" class="flex flex-col items-center justify-center gap-1 py-3 hover:bg-slate-50 active:bg-slate-100 transition">
-            <i class="fa-solid fa-print text-slate-600 text-lg"></i>
-            <span class="text-[11px] font-semibold text-slate-700">Imprimir</span>
-          </button>
+            <button type="button" id="shareNativeBtn" onclick="shareNativePDF()" class="flex flex-col items-center justify-center gap-1 py-3 hover:bg-slate-50 active:bg-slate-100 transition">
+              <i class="fa-solid fa-share-nodes text-emerald-600 text-lg"></i>
+              <span class="text-[11px] font-semibold text-slate-700">Compartilhar</span>
+            </button>
+
+            <button type="button" onclick="window.print()" class="flex flex-col items-center justify-center gap-1 py-3 hover:bg-slate-50 active:bg-slate-100 transition">
+              <i class="fa-solid fa-print text-slate-600 text-lg"></i>
+              <span class="text-[11px] font-semibold text-slate-700">Imprimir</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -1568,9 +1595,14 @@
     // interromper o envio antes de ele terminar — por isso os botões ficam
     // bloqueados até o envio concluir (ou falhar).
     function definirBotoesCompartilhamentoHabilitados(habilitado) {
-      const grid = document.getElementById('shareButtonsGrid');
-      if (!grid) return;
-      grid.querySelectorAll('button').forEach((btn) => {
+      // O grid com os botões "Compartilhar Arquivo PDF"/"Copiar Resumo" foi
+      // removido (16/12) — agora o único botão de compartilhar é o da barra
+      // de ações da pré-visualização (#shareNativeBtn), que continua sendo
+      // bloqueado enquanto o salvamento automático no sistema central está
+      // em andamento, pelo mesmo motivo de antes (evitar compartilhar uma
+      // cópia e o salvamento central entrarem em conflito).
+      const botoes = [document.getElementById('shareNativeBtn')].filter(Boolean);
+      botoes.forEach((btn) => {
         btn.disabled = !habilitado;
         btn.classList.toggle('opacity-50', !habilitado);
         btn.classList.toggle('pointer-events-none', !habilitado);
