@@ -39,10 +39,11 @@
      Relatórios, Histórico, Orçamentos, Exportadores) — exceto o Painel de
      Controle, que já tem seu próprio estilo compacto (.pc-filter acima) —
      os campos de filtro ocupam 100% da largura no celular (empilhados) e
-     30% a partir de telas "sm", em vez de 50%/33% de antes. */
+     15% a partir de telas "sm" (metade dos 30% anteriores, a pedido do
+     usuário em 16/12), em vez de 50%/33% originais. */
   .filtros-grid{display:flex;flex-wrap:wrap;gap:.75rem;}
   .filtro-campo{width:100%;}
-  @media (min-width:640px){ .filtro-campo{width:30%;} }
+  @media (min-width:640px){ .filtro-campo{width:15%;min-width:9.5rem;} }
 
   /* ---------- Painel de Controle: filtros discretos + gráficos em destaque ---------- */
   .pc-filterbar{background:#fff;border:1px solid #CBD5E1;border-radius:.85rem;padding:.6rem .75rem;overflow-x:auto;}
