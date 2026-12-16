@@ -34,6 +34,16 @@
   .pin-key:active{background:rgba(247,181,25,.35);}
   .card{background:#fff;border:1px solid #CBD5E1;border-radius:1rem;padding:1rem;}
 
+  /* ---------- Largura dos campos de filtro (pedido do usuário, 16/12) ----------
+     Em todas as abas/sub-abas com filtros (Ordens de Serviço, Materiais,
+     Relatórios, Histórico, Orçamentos, Exportadores) — exceto o Painel de
+     Controle, que já tem seu próprio estilo compacto (.pc-filter acima) —
+     os campos de filtro ocupam 100% da largura no celular (empilhados) e
+     30% a partir de telas "sm", em vez de 50%/33% de antes. */
+  .filtros-grid{display:flex;flex-wrap:wrap;gap:.75rem;}
+  .filtro-campo{width:100%;}
+  @media (min-width:640px){ .filtro-campo{width:30%;} }
+
   /* ---------- Painel de Controle: filtros discretos + gráficos em destaque ---------- */
   .pc-filterbar{background:#fff;border:1px solid #CBD5E1;border-radius:.85rem;padding:.6rem .75rem;overflow-x:auto;}
   .pc-filter{display:flex;flex-direction:column;gap:.15rem;flex:1 1 0;min-width:5.5rem;}
@@ -202,8 +212,8 @@
 
         <div class="card">
           <h2 class="font-extrabold text-mcj-navy text-sm uppercase mb-3 flex items-center gap-2"><i class="fa-solid fa-filter text-mcj-amber"></i> Filtros</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label>Status</label>
+          <div class="filtros-grid">
+            <div class="filtro-campo"><label>Status</label>
               <select id="osFiltroStatus" onchange="renderOS()">
                 <option value="">Todas</option>
                 <option value="aberta">Abertas</option>
@@ -212,13 +222,13 @@
                 <option value="cancelada">Canceladas</option>
               </select>
             </div>
-            <div><label>Colaborador</label><select id="osFiltroColaborador" onchange="renderOS()"><option value="">Todos</option></select></div>
-            <div><label>Cliente</label><input type="text" id="osFiltroCliente" placeholder="Buscar por cliente..." oninput="renderOS()"></div>
-            <div><label>Material</label><select id="osFiltroMaterial" onchange="renderOS()"><option value="">Todos</option></select></div>
-            <div><label>Data de abertura — de</label><input type="date" id="osFiltroAberturaDe" onchange="renderOS()"></div>
-            <div><label>Data de abertura — até</label><input type="date" id="osFiltroAberturaAte" onchange="renderOS()"></div>
-            <div><label>Data de fechamento — de</label><input type="date" id="osFiltroFechamentoDe" onchange="renderOS()"></div>
-            <div><label>Data de fechamento — até</label><input type="date" id="osFiltroFechamentoAte" onchange="renderOS()"></div>
+            <div class="filtro-campo"><label>Colaborador</label><select id="osFiltroColaborador" onchange="renderOS()"><option value="">Todos</option></select></div>
+            <div class="filtro-campo"><label>Cliente</label><input type="text" id="osFiltroCliente" placeholder="Buscar por cliente..." oninput="renderOS()"></div>
+            <div class="filtro-campo"><label>Material</label><select id="osFiltroMaterial" onchange="renderOS()"><option value="">Todos</option></select></div>
+            <div class="filtro-campo"><label>Data de abertura — de</label><input type="date" id="osFiltroAberturaDe" onchange="renderOS()"></div>
+            <div class="filtro-campo"><label>Data de abertura — até</label><input type="date" id="osFiltroAberturaAte" onchange="renderOS()"></div>
+            <div class="filtro-campo"><label>Data de fechamento — de</label><input type="date" id="osFiltroFechamentoDe" onchange="renderOS()"></div>
+            <div class="filtro-campo"><label>Data de fechamento — até</label><input type="date" id="osFiltroFechamentoAte" onchange="renderOS()"></div>
           </div>
           <button type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-700 px-3 py-2 mt-1" onclick="limparFiltrosOS()">Limpar filtros</button>
         </div>
@@ -247,7 +257,7 @@
       <section id="tab-materiais" class="hidden space-y-4">
         <div class="card">
           <h2 class="font-extrabold text-mcj-navy text-sm uppercase mb-3 flex items-center gap-2"><i class="fa-solid fa-magnifying-glass text-mcj-amber"></i> Consultar estoque</h2>
-          <input type="text" id="estoqueBusca" placeholder="Busque o material para ver a quantidade em estoque..." oninput="renderMateriais()">
+          <input type="text" id="estoqueBusca" class="filtro-campo" placeholder="Busque o material para ver a quantidade em estoque..." oninput="renderMateriais()">
         </div>
         <p class="text-[11px] text-slate-400">Dica: use o botão <i class="fa-solid fa-pen"></i> na lista acima para corrigir o saldo ou renomear um material já cadastrado. Para cadastrar um material novo, use "Registrar entrada" na aba Entrada de Materiais.</p>
         <div id="materiaisLista" class="space-y-2"></div>
@@ -287,10 +297,10 @@
 
         <div class="card">
           <h2 class="font-extrabold text-mcj-navy text-sm uppercase mb-3 flex items-center gap-2"><i class="fa-solid fa-magnifying-glass text-mcj-amber"></i> Histórico de entradas</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
-            <input type="text" id="movBusca" placeholder="Buscar por item ou observação..." oninput="renderMovimentos()">
-            <input type="date" id="movDataDe" onchange="renderMovimentos()">
-            <input type="date" id="movDataAte" onchange="renderMovimentos()">
+          <div class="filtros-grid mb-3">
+            <input type="text" id="movBusca" class="filtro-campo" placeholder="Buscar por item ou observação..." oninput="renderMovimentos()">
+            <input type="date" id="movDataDe" class="filtro-campo" onchange="renderMovimentos()">
+            <input type="date" id="movDataAte" class="filtro-campo" onchange="renderMovimentos()">
           </div>
           <div id="movimentosLista" class="space-y-2"></div>
         </div>
@@ -301,10 +311,10 @@
         <div class="card">
           <h2 class="font-extrabold text-mcj-navy text-sm uppercase mb-3 flex items-center gap-2"><i class="fa-solid fa-truck-ramp-box text-mcj-amber"></i> Saídas (consumo informado pelos técnicos nas OS)</h2>
           <p class="text-[11px] text-slate-400 mb-3">Esta lista é atualizada automaticamente conforme os técnicos informam os materiais usados ao concluir uma Ordem de Serviço.</p>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
-            <input type="text" id="saidaBusca" placeholder="Buscar por material, cliente ou local..." oninput="renderSaidasMateriais()">
-            <input type="date" id="saidaDataDe" onchange="renderSaidasMateriais()">
-            <input type="date" id="saidaDataAte" onchange="renderSaidasMateriais()">
+          <div class="filtros-grid mb-3">
+            <input type="text" id="saidaBusca" class="filtro-campo" placeholder="Buscar por material, cliente ou local..." oninput="renderSaidasMateriais()">
+            <input type="date" id="saidaDataDe" class="filtro-campo" onchange="renderSaidasMateriais()">
+            <input type="date" id="saidaDataAte" class="filtro-campo" onchange="renderSaidasMateriais()">
           </div>
           <div id="saidasMateriaisLista" class="space-y-2"></div>
         </div>
@@ -374,7 +384,7 @@
       <section id="tab-relatorios" class="hidden space-y-4">
         <div class="card">
           <h2 class="font-extrabold text-mcj-navy text-sm uppercase mb-3 flex items-center gap-2"><i class="fa-solid fa-file-lines text-mcj-amber"></i> Relatórios gerados pelos técnicos</h2>
-          <input type="text" id="relatoriosBusca" placeholder="Buscar por nº do relatório, cliente, técnico ou tipo..." oninput="renderRelatorios()">
+          <input type="text" id="relatoriosBusca" class="filtro-campo" placeholder="Buscar por nº do relatório, cliente, técnico ou tipo..." oninput="renderRelatorios()">
         </div>
         <div id="relatoriosLista" class="space-y-2"></div>
       </section>
@@ -383,7 +393,7 @@
       <section id="tab-historico" class="hidden space-y-4">
         <div class="card">
           <h2 class="font-extrabold text-mcj-navy text-sm uppercase mb-3 flex items-center gap-2"><i class="fa-solid fa-table-list text-mcj-amber"></i> Histórico de Manutenção</h2>
-          <input type="text" id="historicoBusca" placeholder="Buscar por nº, cliente, técnico, local ou equipamento..." oninput="renderHistorico()">
+          <input type="text" id="historicoBusca" class="filtro-campo" placeholder="Buscar por nº, cliente, técnico, local ou equipamento..." oninput="renderHistorico()">
         </div>
         <div class="card overflow-x-auto">
           <table class="w-full text-xs border-collapse">
@@ -539,9 +549,9 @@
 
         <div class="card">
           <h2 class="font-extrabold text-mcj-navy text-sm uppercase mb-3 flex items-center gap-2"><i class="fa-solid fa-file-invoice-dollar text-mcj-amber"></i> Orçamentos</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
-            <input type="text" id="orcBusca" placeholder="Buscar por cliente..." oninput="renderOrcamentos()">
-            <select id="orcFiltroStatus" onchange="renderOrcamentos()">
+          <div class="filtros-grid mb-3">
+            <input type="text" id="orcBusca" class="filtro-campo" placeholder="Buscar por cliente..." oninput="renderOrcamentos()">
+            <select id="orcFiltroStatus" class="filtro-campo" onchange="renderOrcamentos()">
               <option value="">Todos os status</option>
               <option value="pendente">Pendente</option>
               <option value="aprovado">Aprovado</option>
@@ -558,8 +568,8 @@
         <div class="card">
           <h2 class="font-extrabold text-mcj-navy text-sm uppercase mb-3 flex items-center gap-2"><i class="fa-solid fa-file-export text-mcj-amber"></i> Exportar Ordens de Serviço</h2>
           <p class="text-xs text-slate-500 mb-3">Gera uma planilha Excel (.xlsx) com as Ordens de Serviço que batem com os filtros abaixo (deixe em branco para exportar todas).</p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label>Status</label>
+          <div class="filtros-grid">
+            <div class="filtro-campo"><label>Status</label>
               <select id="expOsStatus">
                 <option value="">Todas</option>
                 <option value="aberta">Abertas</option>
@@ -568,9 +578,9 @@
                 <option value="cancelada">Canceladas</option>
               </select>
             </div>
-            <div><label>Cliente</label><input type="text" id="expOsCliente" placeholder="Buscar por cliente..."></div>
-            <div><label>Data de abertura — de</label><input type="date" id="expOsDe"></div>
-            <div><label>Data de abertura — até</label><input type="date" id="expOsAte"></div>
+            <div class="filtro-campo"><label>Cliente</label><input type="text" id="expOsCliente" placeholder="Buscar por cliente..."></div>
+            <div class="filtro-campo"><label>Data de abertura — de</label><input type="date" id="expOsDe"></div>
+            <div class="filtro-campo"><label>Data de abertura — até</label><input type="date" id="expOsAte"></div>
           </div>
           <button type="button" class="btn-amber mt-3" onclick="exportarOSParaExcel()"><i class="fa-solid fa-file-excel"></i> Exportar para Excel</button>
         </div>
@@ -581,11 +591,11 @@
         <div class="card">
           <h2 class="font-extrabold text-mcj-navy text-sm uppercase mb-3 flex items-center gap-2"><i class="fa-solid fa-file-export text-mcj-amber"></i> Exportar Relatórios</h2>
           <p class="text-xs text-slate-500 mb-3">Gera uma planilha Excel (.xlsx) com os relatórios finalizados pelos técnicos, no mesmo formato da aba Histórico de Manutenção.</p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label>Tipo de relatório</label><input type="text" id="expRelTipo" placeholder="Ex.: Preventiva, Corretiva..."></div>
-            <div><label>Técnico/Cliente</label><input type="text" id="expRelBusca" placeholder="Buscar por técnico ou cliente..."></div>
-            <div><label>Data — de</label><input type="date" id="expRelDe"></div>
-            <div><label>Data — até</label><input type="date" id="expRelAte"></div>
+          <div class="filtros-grid">
+            <div class="filtro-campo"><label>Tipo de relatório</label><input type="text" id="expRelTipo" placeholder="Ex.: Preventiva, Corretiva..."></div>
+            <div class="filtro-campo"><label>Técnico/Cliente</label><input type="text" id="expRelBusca" placeholder="Buscar por técnico ou cliente..."></div>
+            <div class="filtro-campo"><label>Data — de</label><input type="date" id="expRelDe"></div>
+            <div class="filtro-campo"><label>Data — até</label><input type="date" id="expRelAte"></div>
           </div>
           <button type="button" class="btn-amber mt-3" onclick="exportarRelatoriosParaExcel()"><i class="fa-solid fa-file-excel"></i> Exportar para Excel</button>
         </div>
@@ -596,8 +606,8 @@
         <div class="card">
           <h2 class="font-extrabold text-mcj-navy text-sm uppercase mb-3 flex items-center gap-2"><i class="fa-solid fa-file-export text-mcj-amber"></i> Exportar Orçamentos</h2>
           <p class="text-xs text-slate-500 mb-3">Gera uma planilha Excel (.xlsx) com os orçamentos, com uma linha por item orçado.</p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label>Status</label>
+          <div class="filtros-grid">
+            <div class="filtro-campo"><label>Status</label>
               <select id="expOrcStatus">
                 <option value="">Todos</option>
                 <option value="pendente">Pendentes</option>
@@ -606,9 +616,9 @@
                 <option value="cancelado">Cancelados</option>
               </select>
             </div>
-            <div><label>Cliente</label><input type="text" id="expOrcCliente" placeholder="Buscar por cliente..."></div>
-            <div><label>Data — de</label><input type="date" id="expOrcDe"></div>
-            <div><label>Data — até</label><input type="date" id="expOrcAte"></div>
+            <div class="filtro-campo"><label>Cliente</label><input type="text" id="expOrcCliente" placeholder="Buscar por cliente..."></div>
+            <div class="filtro-campo"><label>Data — de</label><input type="date" id="expOrcDe"></div>
+            <div class="filtro-campo"><label>Data — até</label><input type="date" id="expOrcAte"></div>
           </div>
           <button type="button" class="btn-amber mt-3" onclick="exportarOrcamentosParaExcel()"><i class="fa-solid fa-file-excel"></i> Exportar para Excel</button>
         </div>
