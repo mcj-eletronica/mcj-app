@@ -190,11 +190,11 @@
       <section id="tab-os-nova" class="hidden space-y-4">
         <div class="card">
           <h2 class="font-extrabold text-mcj-navy text-sm uppercase mb-3 flex items-center gap-2"><i class="fa-solid fa-plus text-mcj-amber"></i> Abrir nova OS</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label>Ativo / Equipamento</label><select id="osAtivo"></select></div>
-            <div><label>Técnico</label><select id="osTecnico"></select></div>
-            <div><label>Cliente</label><input type="text" id="osCliente" placeholder="Nome do cliente"></div>
-            <div><label>Local</label><input type="text" id="osLocal" placeholder="Ex: Linha de envase - Área 02"></div>
+          <div class="filtros-grid">
+            <div class="filtro-campo"><label>Ativo / Equipamento</label><select id="osAtivo"></select></div>
+            <div class="filtro-campo"><label>Técnico</label><select id="osTecnico"></select></div>
+            <div class="filtro-campo"><label>Cliente</label><input type="text" id="osCliente" placeholder="Nome do cliente"></div>
+            <div class="filtro-campo"><label>Local</label><input type="text" id="osLocal" placeholder="Ex: Linha de envase - Área 02"></div>
           </div>
           <div class="mt-3"><label>Tipo</label>
             <select id="osTipo">
@@ -241,10 +241,10 @@
       <section id="tab-ativos" class="hidden space-y-4">
         <div class="card">
           <h2 class="font-extrabold text-mcj-navy text-sm uppercase mb-3 flex items-center gap-2" id="ativoFormTitulo"><i class="fa-solid fa-plus text-mcj-amber"></i> Cadastrar ativo</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <input type="text" id="novoAtivoNome" placeholder="Nome / equipamento">
-            <input type="text" id="novoAtivoCliente" placeholder="Cliente">
-            <input type="text" id="novoAtivoLocal" placeholder="Local">
+          <div class="filtros-grid">
+            <input type="text" id="novoAtivoNome" class="filtro-campo" placeholder="Nome / equipamento">
+            <input type="text" id="novoAtivoCliente" class="filtro-campo" placeholder="Cliente">
+            <input type="text" id="novoAtivoLocal" class="filtro-campo" placeholder="Local">
           </div>
           <div class="flex items-center gap-2 mt-3">
             <button class="btn-amber" onclick="criarAtivo()"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
@@ -266,10 +266,10 @@
         <!-- Só aparece ao clicar em "Editar" (fa-pen) num material da lista acima -->
         <div class="card hidden" id="materialFormCard">
           <h2 class="font-extrabold text-mcj-navy text-sm uppercase mb-3 flex items-center gap-2" id="materialFormTitulo"><i class="fa-solid fa-pen text-mcj-amber"></i> Editar material</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <input type="text" id="novoMatNome" placeholder="Nome do material">
-            <input type="text" id="novoMatUnidade" placeholder="Unidade (un, m, kg...)" value="un">
-            <input type="number" id="novoMatSaldo" placeholder="Saldo" value="0">
+          <div class="filtros-grid">
+            <input type="text" id="novoMatNome" class="filtro-campo" placeholder="Nome do material">
+            <input type="text" id="novoMatUnidade" class="filtro-campo" placeholder="Unidade (un, m, kg...)" value="un">
+            <input type="number" id="novoMatSaldo" class="filtro-campo" placeholder="Saldo" value="0">
           </div>
           <div class="flex items-center gap-2 mt-3">
             <button class="btn-amber" onclick="criarMaterial()"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
@@ -282,16 +282,16 @@
       <section id="tab-materiais-entrada" class="hidden space-y-4">
         <div class="card">
           <h2 class="font-extrabold text-mcj-navy text-sm uppercase mb-3 flex items-center gap-2"><i class="fa-solid fa-dolly text-mcj-amber"></i> Registrar entrada</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label>Item (material)</label><select id="movMaterial" onchange="onMovMaterialChange()"></select></div>
-            <div><label>Quantidade</label><input type="number" min="0" step="0.01" id="movQuantidade" placeholder="Quantidade"></div>
-            <div><label>Data</label><input type="date" id="movData"></div>
-            <div><label>Observação</label><input type="text" id="movObservacao" placeholder="Ex: nota fiscal, fornecedor..."></div>
+          <div class="filtros-grid">
+            <div class="filtro-campo"><label>Item (material)</label><select id="movMaterial" onchange="onMovMaterialChange()"></select></div>
+            <div class="filtro-campo"><label>Quantidade</label><input type="number" min="0" step="0.01" id="movQuantidade" placeholder="Quantidade"></div>
+            <div class="filtro-campo"><label>Data</label><input type="date" id="movData"></div>
+            <div class="filtro-campo"><label>Observação</label><input type="text" id="movObservacao" placeholder="Ex: nota fiscal, fornecedor..."></div>
           </div>
           <!-- Só aparece quando "+ Cadastrar novo material" é escolhido acima -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 hidden" id="movNovoMaterialCampos">
-            <div><label>Nome do novo material</label><input type="text" id="movNovoMatNome" placeholder="Nome do material"></div>
-            <div><label>Unidade</label><input type="text" id="movNovoMatUnidade" placeholder="Unidade (un, m, kg...)" value="un"></div>
+          <div class="filtros-grid mt-3 hidden" id="movNovoMaterialCampos">
+            <div class="filtro-campo"><label>Nome do novo material</label><input type="text" id="movNovoMatNome" placeholder="Nome do material"></div>
+            <div class="filtro-campo"><label>Unidade</label><input type="text" id="movNovoMatUnidade" placeholder="Unidade (un, m, kg...)" value="un"></div>
           </div>
           <button class="btn-amber mt-3" onclick="registrarMovimento()"><i class="fa-solid fa-floppy-disk"></i> Registrar entrada</button>
         </div>
@@ -325,10 +325,10 @@
       <section id="tab-colaboradores" class="hidden space-y-4">
         <div class="card">
           <h2 class="font-extrabold text-mcj-navy text-sm uppercase mb-3 flex items-center gap-2" id="colaboradorFormTitulo"><i class="fa-solid fa-plus text-mcj-amber"></i> Cadastrar colaborador</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <input type="text" id="novoColNome" placeholder="Nome completo">
-            <input type="text" id="novoColPin" placeholder="Senha">
-            <select id="novoColPapel">
+          <div class="filtros-grid">
+            <input type="text" id="novoColNome" class="filtro-campo" placeholder="Nome completo">
+            <input type="text" id="novoColPin" class="filtro-campo" placeholder="Senha">
+            <select id="novoColPapel" class="filtro-campo">
               <option value="tecnico">Técnico</option>
               <option value="gestor">Gestor</option>
             </select>
@@ -345,13 +345,13 @@
       <section id="tab-clientes" class="hidden space-y-4">
         <div class="card">
           <h2 class="font-extrabold text-mcj-navy text-sm uppercase mb-3 flex items-center gap-2" id="clienteFormTitulo"><i class="fa-solid fa-plus text-mcj-amber"></i> Cadastrar cliente</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            <input type="text" id="novoCliNome" placeholder="Nome">
-            <input type="text" id="novoCliTelefone" placeholder="Telefone">
-            <input type="email" id="novoCliEmail" placeholder="E-mail">
-            <input type="text" id="novoCliCpfCnpj" placeholder="CPF / CNPJ">
-            <input type="text" id="novoCliEndereco" placeholder="Endereço">
-            <input type="text" id="novoCliObs" placeholder="Observação (opcional)">
+          <div class="filtros-grid">
+            <input type="text" id="novoCliNome" class="filtro-campo" placeholder="Nome">
+            <input type="text" id="novoCliTelefone" class="filtro-campo" placeholder="Telefone">
+            <input type="email" id="novoCliEmail" class="filtro-campo" placeholder="E-mail">
+            <input type="text" id="novoCliCpfCnpj" class="filtro-campo" placeholder="CPF / CNPJ">
+            <input type="text" id="novoCliEndereco" class="filtro-campo" placeholder="Endereço">
+            <input type="text" id="novoCliObs" class="filtro-campo" placeholder="Observação (opcional)">
           </div>
           <div class="flex items-center gap-2 mt-3">
             <button class="btn-amber" onclick="criarCliente()"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
@@ -365,13 +365,13 @@
       <section id="tab-fornecedores" class="hidden space-y-4">
         <div class="card">
           <h2 class="font-extrabold text-mcj-navy text-sm uppercase mb-3 flex items-center gap-2" id="fornecedorFormTitulo"><i class="fa-solid fa-plus text-mcj-amber"></i> Cadastrar fornecedor</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            <input type="text" id="novoFornNome" placeholder="Nome">
-            <input type="text" id="novoFornTelefone" placeholder="Telefone">
-            <input type="email" id="novoFornEmail" placeholder="E-mail">
-            <input type="text" id="novoFornCpfCnpj" placeholder="CPF / CNPJ">
-            <input type="text" id="novoFornEndereco" placeholder="Endereço">
-            <input type="text" id="novoFornObs" placeholder="Observação (opcional)">
+          <div class="filtros-grid">
+            <input type="text" id="novoFornNome" class="filtro-campo" placeholder="Nome">
+            <input type="text" id="novoFornTelefone" class="filtro-campo" placeholder="Telefone">
+            <input type="email" id="novoFornEmail" class="filtro-campo" placeholder="E-mail">
+            <input type="text" id="novoFornCpfCnpj" class="filtro-campo" placeholder="CPF / CNPJ">
+            <input type="text" id="novoFornEndereco" class="filtro-campo" placeholder="Endereço">
+            <input type="text" id="novoFornObs" class="filtro-campo" placeholder="Observação (opcional)">
           </div>
           <div class="flex items-center gap-2 mt-3">
             <button class="btn-amber" onclick="criarFornecedor()"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
@@ -501,9 +501,9 @@
       <section id="tab-orcamentos" class="hidden space-y-4">
         <div class="card">
           <h2 class="font-extrabold text-mcj-navy text-sm uppercase mb-3 flex items-center gap-2" id="orcFormTitulo"><i class="fa-solid fa-plus text-mcj-amber"></i> Novo orçamento</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
-            <div><label>Cliente</label><input type="text" id="orcCliente" placeholder="Nome do cliente"></div>
-            <div><label>Local / Observação geral</label><input type="text" id="orcLocal" placeholder="Opcional"></div>
+          <div class="filtros-grid mb-3">
+            <div class="filtro-campo"><label>Cliente</label><input type="text" id="orcCliente" placeholder="Nome do cliente"></div>
+            <div class="filtro-campo"><label>Local / Observação geral</label><input type="text" id="orcLocal" placeholder="Opcional"></div>
           </div>
 
           <label class="mb-1">Itens do orçamento</label>
@@ -528,8 +528,8 @@
             <span class="text-xl font-extrabold text-mcj-navy" id="orcTotalExibido">R$ 0,00</span>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
-            <div><label>Status</label>
+          <div class="filtros-grid mt-3">
+            <div class="filtro-campo"><label>Status</label>
               <select id="orcStatus" onchange="onStatusOrcamentoChange()">
                 <option value="pendente">Pendente</option>
                 <option value="aprovado">Aprovado</option>
@@ -537,7 +537,7 @@
                 <option value="cancelado">Cancelado</option>
               </select>
             </div>
-            <div id="orcJustificativaWrap" class="hidden"><label>Justificativa (opcional)</label><input type="text" id="orcJustificativa" placeholder="Motivo da reprovação/cancelamento"></div>
+            <div id="orcJustificativaWrap" class="filtro-campo hidden"><label>Justificativa (opcional)</label><input type="text" id="orcJustificativa" placeholder="Motivo da reprovação/cancelamento"></div>
           </div>
 
           <div class="flex items-center gap-2 mt-3 flex-wrap">
@@ -644,8 +644,8 @@
         <!-- Dados da OS -->
         <div>
           <h3 class="font-extrabold text-mcj-navy text-xs uppercase mb-2">Dados da OS</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label>Status</label>
+          <div class="filtros-grid">
+            <div class="filtro-campo"><label>Status</label>
               <select id="osmStatus">
                 <option value="aberta">Aberta</option>
                 <option value="em_execucao">Em execução</option>
@@ -653,7 +653,7 @@
                 <option value="cancelada">Cancelada</option>
               </select>
             </div>
-            <div><label>Tipo</label>
+            <div class="filtro-campo"><label>Tipo</label>
               <select id="osmTipo">
                 <option value="Corretiva">Corretiva</option>
                 <option value="Preventiva">Preventiva</option>
@@ -661,8 +661,8 @@
                 <option value="Visita Técnica">Visita Técnica</option>
               </select>
             </div>
-            <div><label>Cliente</label><input type="text" id="osmCliente"></div>
-            <div><label>Local</label><input type="text" id="osmLocal"></div>
+            <div class="filtro-campo"><label>Cliente</label><input type="text" id="osmCliente"></div>
+            <div class="filtro-campo"><label>Local</label><input type="text" id="osmLocal"></div>
           </div>
           <div class="mt-3"><label>O que precisa ser feito</label><textarea id="osmDescricaoSolicitada" rows="2"></textarea></div>
         </div>
@@ -670,9 +670,9 @@
         <!-- Relatório do técnico -->
         <div class="border-t border-slate-200 pt-4">
           <h3 class="font-extrabold text-mcj-navy text-xs uppercase mb-2">Relatório do técnico <span class="font-normal normal-case text-slate-400">(preenchido pelo app, ou em branco se ainda não foi feito)</span></h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label>Nº do relatório</label><input type="text" id="osmReportNumber"></div>
-            <div><label>Tipo</label>
+          <div class="filtros-grid">
+            <div class="filtro-campo"><label>Nº do relatório</label><input type="text" id="osmReportNumber"></div>
+            <div class="filtro-campo"><label>Tipo</label>
               <select id="osmMaintenanceType">
                 <option value="Corretiva">Corretiva</option>
                 <option value="Preventiva">Preventiva</option>
@@ -680,19 +680,18 @@
                 <option value="Visita Técnica">Visita Técnica</option>
               </select>
             </div>
-            <div><label>Solicitante</label><input type="text" id="osmRequester"></div>
-            <div><label>Local (do relatório)</label><input type="text" id="osmRelLocation"></div>
-            <div><label>Equipamento</label><input type="text" id="osmEquipment"></div>
-            <div></div>
-            <div><label>Início</label><input type="datetime-local" id="osmStartTime"></div>
-            <div><label>Fim</label><input type="datetime-local" id="osmEndTime"></div>
+            <div class="filtro-campo"><label>Solicitante</label><input type="text" id="osmRequester"></div>
+            <div class="filtro-campo"><label>Local (do relatório)</label><input type="text" id="osmRelLocation"></div>
+            <div class="filtro-campo"><label>Equipamento</label><input type="text" id="osmEquipment"></div>
+            <div class="filtro-campo"><label>Início</label><input type="datetime-local" id="osmStartTime"></div>
+            <div class="filtro-campo"><label>Fim</label><input type="datetime-local" id="osmEndTime"></div>
           </div>
           <div class="mt-3"><label>Problema identificado</label><textarea id="osmProblemDescription" rows="2"></textarea></div>
           <div class="mt-3"><label>Serviço realizado</label><textarea id="osmServiceDescription" rows="3"></textarea></div>
           <div class="mt-3"><label>Parecer / conclusão</label><textarea id="osmConclusionText" rows="2"></textarea></div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
-            <div><label>Assinatura — técnico (nome)</label><input type="text" id="osmTechSignName"></div>
-            <div><label>Assinatura — cliente (nome)</label><input type="text" id="osmClientSignName"></div>
+          <div class="filtros-grid mt-3">
+            <div class="filtro-campo"><label>Assinatura — técnico (nome)</label><input type="text" id="osmTechSignName"></div>
+            <div class="filtro-campo"><label>Assinatura — cliente (nome)</label><input type="text" id="osmClientSignName"></div>
           </div>
         </div>
 
